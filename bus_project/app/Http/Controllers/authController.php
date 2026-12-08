@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 class authController extends Controller
 {
    public function registration(){
-        
    }
 
    public function login(){

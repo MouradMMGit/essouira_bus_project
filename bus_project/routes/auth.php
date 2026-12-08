@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\authController;
 
+//mustapha
+
 //authentication
 Route::get("/registration",[authController::class,"registration"]);
 Route::get("/login",[authController::class,"login"]);
