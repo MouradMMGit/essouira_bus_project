@@ -6,7 +6,6 @@
 @section('content')
 
 <section class="hero">
-
     <div class="hero-content">
         <span class="hero-label">VOTRE VOYAGE COMMENCE ICI</span>
 
@@ -46,7 +45,6 @@
             <button type="button">Rechercher un bus</button>
         </form>
     </div>
-
 </section>
 
 <section class="about" id="about">
