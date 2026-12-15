@@ -1,8 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Confirm your password')
 
 @section('content')
+<div class="auth-container">
     <h2 class="auth-heading">Confirm it’s you</h2>
     <p class="auth-description">For your security, enter your password to continue.</p>
 
@@ -28,4 +29,5 @@
 
         <button class="auth-button" type="submit">Confirm password</button>
     </form>
+</div>
 @endsection

@@ -3,6 +3,7 @@
 @section('title', 'Sign in')
 
 @section('content')
+<div class="auth-container">
     <h2 class="auth-heading">Welcome back</h2>
     <p class="auth-description">Sign in to continue to your account.</p>
 
@@ -59,4 +60,5 @@
     @if (Route::has('register'))
         <p class="auth-switch">New here? <a href="{{ route('register') }}">Create an account</a></p>
     @endif
+</div>
 @endsection

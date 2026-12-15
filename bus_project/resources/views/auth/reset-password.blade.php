@@ -1,8 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Choose a new password')
 
 @section('content')
+<div class="auth-container">
     <h2 class="auth-heading">Choose a new password</h2>
     <p class="auth-description">Use a new password to get back into your account.</p>
 
@@ -55,7 +56,7 @@
                 required
             >
         </div>
-
         <button class="auth-button" type="submit">Update password</button>
     </form>
+</div>
 @endsection

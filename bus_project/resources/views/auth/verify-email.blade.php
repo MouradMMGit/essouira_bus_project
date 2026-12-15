@@ -1,8 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Verify your email')
 
 @section('content')
+<div class="auth-container">
     <h2 class="auth-heading">Verify your email</h2>
     <p class="auth-description">Check your inbox for a verification link to finish setting up your account.</p>
 
@@ -16,9 +17,10 @@
     @endif
 
     @if (Route::has('logout'))
-        <form class="auth-form" method="POST" action="{{ route('logout') }}" style="margin-top: 20px">
+        <form class="auth-form auth-signout-form" method="POST" action="{{ route('logout') }}">
             @csrf
-            <button class="auth-link" type="submit">Sign out</button>
+            <button class="auth-text-button" type="submit">Sign out</button>
         </form>
     @endif
+</div>
 @endsection
