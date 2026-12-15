@@ -6,7 +6,7 @@
     <h2 class="auth-heading">Create your account</h2>
     <p class="auth-description">A few details and you’ll be ready for your next journey.</p>
 
-    <form class="auth-form" method="POST" action="{{ route('register.store') }}">
+    <form class="auth-form" method="POST" action="{{ route('register') }}">
         @csrf
 
         <div class="auth-field">
