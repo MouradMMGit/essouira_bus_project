@@ -1,8 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Two-factor authentication')
 
 @section('content')
+<div class="auth-container">
     <h2 class="auth-heading">Two-factor authentication</h2>
     <p class="auth-description">Enter a code from your authenticator app, or use one of your recovery codes.</p>
 
@@ -47,4 +48,5 @@
         </div>
         <button class="auth-button" type="submit">Use recovery code</button>
     </form>
+</div>
 @endsection

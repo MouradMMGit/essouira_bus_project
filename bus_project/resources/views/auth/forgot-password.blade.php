@@ -1,8 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Reset your password')
 
 @section('content')
+<div class="auth-container">
     <h2 class="auth-heading">Forgot your password?</h2>
     <p class="auth-description">Enter the email address on your account and we’ll send you a reset link.</p>
 
@@ -33,4 +34,5 @@
     @if (Route::has('login'))
         <p class="auth-switch"><a href="{{ route('login') }}">Back to sign in</a></p>
     @endif
+</div>
 @endsection

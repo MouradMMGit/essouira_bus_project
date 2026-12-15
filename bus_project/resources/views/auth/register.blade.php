@@ -1,8 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Create account')
 
 @section('content')
+<div class="auth-container">
     <h2 class="auth-heading">Create your account</h2>
     <p class="auth-description">A few details and you’ll be ready for your next journey.</p>
 
@@ -78,4 +79,5 @@
     @if (Route::has('login'))
         <p class="auth-switch">Already have an account? <a href="{{ route('login') }}">Sign in</a></p>
     @endif
+</div>
 @endsection
