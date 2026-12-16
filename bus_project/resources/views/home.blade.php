@@ -17,8 +17,8 @@
             d'un voyage confortable.
         </p>
 
-        <a href="#reservation" class="hero-btn">
-            Trouver un voyage
+        <a href="{{ route('voyages.disponibles') }}" class="hero-btn">
+            Voir les voyages disponibles
         </a>
     </div>
 
@@ -26,23 +26,28 @@
         <h2>Planifiez votre voyage</h2>
         <p>Où souhaitez-vous aller ?</p>
 
-        <form>
+        <form action="{{ route('voyages.disponibles') }}" method="GET">
             <div class="form-group">
-                <label>Ville de départ</label>
-                <input type="text" placeholder="Ex : Essaouira">
+                <label for="trajet_id">Trajet</label>
+                <select name="trajet_id" id="trajet_id" @disabled($trajets->isEmpty())>
+                    <option value="">{{ $trajets->isEmpty() ? 'Aucun trajet disponible' : 'Tous les trajets' }}</option>
+                    @foreach ($trajets as $trajet)
+                        <option value="{{ $trajet->id }}" @selected(old('trajet_id') == $trajet->id)>
+                            {{ $trajet->ville_depart }} → {{ $trajet->destination }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('trajet_id') <span class="auth-error" role="alert">{{ $message }}</span> @enderror
             </div>
 
             <div class="form-group">
-                <label>Ville d'arrivée</label>
-                <input type="text" placeholder="Ex : Marrakech">
+                <label for="date_depart">Date de départ</label>
+                <input type="date" name="date_depart" id="date_depart" min="{{ now('Africa/Casablanca')->toDateString() }}"
+                       value="{{ old('date_depart') }}">
+                @error('date_depart') <span class="auth-error" role="alert">{{ $message }}</span> @enderror
             </div>
 
-            <div class="form-group">
-                <label>Date de départ</label>
-                <input type="date">
-            </div>
-
-            <button type="button">Rechercher un bus</button>
+            <button type="submit" @disabled($trajets->isEmpty())>Rechercher un voyage</button>
         </form>
     </div>
 </section>

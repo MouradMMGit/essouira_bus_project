@@ -16,13 +16,25 @@
 
             <div class="nav-links">
                 <a href="/">Accueil</a>
+                <a href="{{ route('voyages.disponibles') }}">Voyages disponibles</a>
                 <a href="/#about">À propos</a>
                 <a href="/#contact">Contact</a>
             </div>
 
             <div class="nav-actions">
-                <a href="{{ route('login') }}" class="login-link">Connexion</a>
-                <a href="{{ route('register') }}" class="register-btn">S'inscrire</a>
+                @guest
+                    <a href="{{ route('login') }}" class="login-link">Connexion</a>
+                    <a href="{{ route('register') }}" class="register-btn">S'inscrire</a>
+                @else
+                    <span class="account-name">{{ auth()->user()->name }}</span>
+                    @if (auth()->user()->role === 'admin')
+                        <a href="{{ route('voyages.index') }}" class="auth-link">Gestion des voyages</a>
+                    @endif
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="auth-text-button" type="submit">Déconnexion</button>
+                    </form>
+                @endguest
             </div>
         </nav>
     </header>

@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Voyage extends Model
 {
+    public const STATUTS = ['programme' => 'Programmé', 'annule' => 'Annulé', 'termine' => 'Terminé'];
+
     protected $fillable = ['bus_id', 'trajet_id', 'date_depart', 'prix', 'statut'];
 
     protected function casts(): array
