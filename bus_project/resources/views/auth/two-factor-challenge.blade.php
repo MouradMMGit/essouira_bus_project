@@ -19,7 +19,6 @@
                 inputmode="numeric"
                 autocomplete="one-time-code"
                 autofocus
-                @error('code') aria-invalid="true" aria-describedby="code-error" @enderror
             >
             @error('code')
                 <p class="auth-error" id="code-error">{{ $message }}</p>
@@ -40,7 +39,6 @@
                 name="recovery_code"
                 type="text"
                 autocomplete="one-time-code"
-                @error('recovery_code') aria-invalid="true" aria-describedby="recovery-code-error" @enderror
             >
             @error('recovery_code')
                 <p class="auth-error" id="recovery-code-error">{{ $message }}</p>

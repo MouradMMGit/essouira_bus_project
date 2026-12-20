@@ -21,7 +21,6 @@
                 autocomplete="email"
                 required
                 autofocus
-                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
             >
             @error('email')
                 <p class="auth-error" id="email-error">{{ $message }}</p>

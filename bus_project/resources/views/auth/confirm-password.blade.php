@@ -20,7 +20,6 @@
                 autocomplete="current-password"
                 required
                 autofocus
-                @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
             >
             @error('password')
                 <p class="auth-error" id="password-error">{{ $message }}</p>

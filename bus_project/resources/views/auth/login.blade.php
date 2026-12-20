@@ -21,7 +21,6 @@
                 autocomplete="username"
                 required
                 autofocus
-                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
             >
             @error('email')
                 <p class="auth-error" id="email-error">{{ $message }}</p>
@@ -42,7 +41,6 @@
                 type="password"
                 autocomplete="current-password"
                 required
-                @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
             >
             @error('password')
                 <p class="auth-error" id="password-error">{{ $message }}</p>
