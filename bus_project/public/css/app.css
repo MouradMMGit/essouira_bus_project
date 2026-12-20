@@ -17,6 +17,8 @@ body {
 
 .navbar {
     display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
     justify-content: space-between;
     align-items: center;
     padding: 22px 8%;
@@ -25,20 +27,40 @@ body {
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-size: 25px;
     font-weight: bold;
     color: #172554;
     text-decoration: none;
 }
 
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
 .logo span {
+    color: #172554;
+}
+
+.logo span span {
     color: #2563eb;
 }
 
 .nav-links, .nav-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 28px;
+}
+
+.account-name {
+    color: #172554;
+    font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 .nav-links a, .login-link {
@@ -90,6 +112,38 @@ body {
     margin-bottom: 30px;
 }
 
+.hero-image {
+    display: grid;
+    flex: 0 1 380px;
+    justify-items: center;
+    gap: 18px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #172554;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.hero-image img {
+    width: min(100%, 280px);
+    height: 230px;
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+.home-search {
+    width: min(92%, 1040px);
+    margin: 32px auto 0;
+}
+
+.home-search .booking-card {
+    width: min(100%, 720px);
+    margin: 0 auto;
+}
+
 .booking-card {
     background: white;
     padding: 30px;
@@ -108,6 +162,12 @@ body {
     margin-bottom: 22px;
 }
 
+.booking-note {
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
 .form-group {
     margin-bottom: 18px;
 }
@@ -119,11 +179,14 @@ body {
     font-size: 14px;
 }
 
-.form-group input {
+.form-group input, .form-group select {
     width: 100%;
     padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
+    background: white;
+    color: inherit;
+    font: inherit;
 }
 
 .booking-card button {
@@ -135,6 +198,11 @@ body {
     border-radius: 7px;
     cursor: pointer;
     font-size: 15px;
+}
+
+.booking-card button:disabled {
+    background: #64748b;
+    cursor: not-allowed;
 }
 
 /* OTHER SECTIONS */
@@ -153,12 +221,566 @@ body {
     color: #64748b;
 }
 
+/* Gestion des voyages */
+.bus-page {
+    width: min(92%, 1040px);
+    margin: 48px auto;
+    overflow-wrap: anywhere;
+}
+
+.bus-page-small {
+    max-width: 580px;
+}
+
+.bus-page h1 {
+    color: #172554;
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.google-map-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.google-map-link:hover,
+.google-map-link:focus-visible {
+    text-decoration: underline;
+}
+
+.bus-page-small h1 {
+    margin: 18px 0 24px;
+}
+
+.bus-heading, .bus-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.bus-heading {
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.bus-page .register-btn {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bus-page .register-btn:hover {
+    background: #1d4ed8;
+}
+
+.bus-panel {
+    border: 1px solid #dce4ef;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(23, 37, 84, 0.06);
+    overflow-x: auto;
+}
+
+.bus-table {
+    width: 100%;
+    min-width: 850px;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.bus-table th, .bus-table td {
+    padding: 18px;
+}
+
+.bus-table thead {
+    background: #f1f6ff;
+    color: #172554;
+    font-size: 0.9rem;
+}
+
+.bus-table tbody tr {
+    border-top: 1px solid #e5e7eb;
+}
+
+.bus-table .bus-empty {
+    padding: 40px 18px;
+    color: #475569;
+    text-align: center;
+}
+
+.bus-form, .bus-details {
+    display: grid;
+    gap: 22px;
+}
+
+.bus-form {
+    padding: clamp(18px, 4vw, 32px);
+}
+
+.bus-form fieldset {
+    display: grid;
+    gap: 16px;
+    border: 0;
+    min-width: 0;
+}
+
+.bus-form fieldset:disabled {
+    display: none;
+}
+
+.bus-form .auth-field {
+    min-width: 0;
+}
+
+.bus-details {
+    grid-template-columns: auto 1fr;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 22px;
+}
+
+.bus-details dt {
+    color: #475569;
+}
+
+.bus-details dd {
+    font-weight: bold;
+}
+
+/* Départs publics */
+.departure-summary, .departure, .departure-empty {
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.departure-summary {
+    margin-bottom: 16px;
+}
+
+.departure-empty {
+    padding: 36px 16px;
+    text-align: center;
+}
+
+.departure {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) minmax(130px, auto) auto auto;
+    align-items: center;
+    padding: 22px 26px;
+    gap: 24px;
+}
+
+.departure-link + .departure-link .departure {
+    border-top: 1px solid #e5e7eb;
+}
+
+.departure strong, .departure h2 {
+    color: #172554;
+    font-size: 1.15rem;
+}
+
+.departure time strong, .departure h2 {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.departure time strong {
+    color: #2563eb;
+    font-size: 1.4rem;
+}
+
+.departure-bus-image {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+
+.departure-route h2 {
+    margin-top: 8px;
+}
+
+.bus-number-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.shared-departure-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.departure-arrival {
+    display: grid;
+    gap: 4px;
+    color: #475569;
+    font-size: 0.85rem;
+}
+
+.departure-arrival time {
+    display: grid;
+    gap: 2px;
+}
+
+.departure-arrival time strong {
+    color: #2563eb;
+    font-size: 1.4rem;
+}
+
+.departure-seats {
+    color: #17613e;
+}
+
+.departure-fare {
+    white-space: nowrap;
+}
+
+.departure-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.departure-link[hidden] {
+    display: none;
+}
+
+.departure-link:hover,
+.departure-link:focus-visible {
+    background: #f8faff;
+}
+
+.bus-pagination {
+    margin-top: 24px;
+}
+
+.bus-pagination nav {
+    display: flex;
+    justify-content: center;
+}
+
+.trip-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin: 24px 0 34px;
+    padding: 24px;
+}
+
+.trip-overview div {
+    display: grid;
+    gap: 6px;
+}
+
+.trip-overview span,
+.itinerary li span {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.trip-overview strong,
+.itinerary strong {
+    color: #172554;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+    color: #172554;
+}
+
+.bus-day-schedule {
+    display: grid;
+    gap: 16px;
+}
+
+.bus-run {
+    padding: 18px 22px;
+}
+
+.bus-run-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.bus-run-heading h3 {
+    color: #172554;
+}
+
+.next-stop-badge {
+    color: #1d4ed8;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.bus-run-action {
+    color: #2563eb;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bus-run-action:hover,
+.bus-run-action:focus-visible {
+    text-decoration: underline;
+}
+
+.bus-run .itinerary {
+    margin: 0;
+}
+
+.site-footer {
+    margin-top: 48px;
+    background: #172554;
+    color: #dbeafe;
+}
+
+.site-footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    width: min(92%, 1040px);
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+.site-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-footer-brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.site-footer-brand > span > span {
+    color: #93c5fd;
+}
+
+.site-footer-description {
+    max-width: 38ch;
+    margin-top: 10px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.site-footer-links a {
+    color: #dbeafe;
+    text-decoration: none;
+}
+
+.site-footer-links a:hover,
+.site-footer-links a:focus-visible {
+    color: white;
+    text-decoration: underline;
+}
+
+.site-footer-copy {
+    grid-column: 1 / -1;
+    padding-top: 18px;
+    border-top: 1px solid rgba(219, 234, 254, 0.25);
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+.itinerary {
+    display: grid;
+    gap: 0;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+.itinerary li {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 20px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e5e7eb;
+    background: white;
+}
+
+.itinerary li:first-child {
+    border-radius: 12px 12px 0 0;
+}
+
+.itinerary li:last-child {
+    border-bottom: 0;
+    border-radius: 0 0 12px 12px;
+}
+
+.itinerary li time {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.itinerary li div {
+    display: grid;
+    gap: 5px;
+}
+
+.itinerary li.itinerary-next {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+}
+
+.booking-panel {
+    display: grid;
+    gap: 16px;
+    padding: clamp(18px, 4vw, 32px);
+}
+
+.booking-panel h2 {
+    color: #172554;
+}
+
+.booking-panel .bus-form {
+    padding: 8px 0 0;
+    border: 0;
+    box-shadow: none;
+}
+
+.booking-confirmation {
+    display: grid;
+    gap: 18px;
+    padding: clamp(22px, 5vw, 38px);
+}
+
+.booking-confirmation h1 {
+    color: #172554;
+}
+
+.reservation-reference {
+    overflow-wrap: anywhere;
+    color: #2563eb;
+    font-size: 1.1rem;
+}
+
+.auth-link-button {
+    width: fit-content;
+    border: 0;
+    background: transparent;
+    color: #2563eb;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.itinerary-editor {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+    background: #f8faff;
+}
+
+.itinerary-editor .bus-heading {
+    margin: 0;
+}
+
+.itinerary-editor h2 {
+    color: #172554;
+    font-size: 1.1rem;
+}
+
+.bus-form .itinerary-stop {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    background: white;
+}
+
+.itinerary-stop legend {
+    padding: 0 6px;
+    color: #172554;
+    font-weight: 700;
+}
+
+.itinerary-stop .auth-field {
+    margin: 0;
+}
+
+.bus-form .register-btn {
+    width: fit-content;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 800px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 18px;
+    .site-footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .site-footer-copy {
+        grid-column: auto;
+    }
+
+    .departure {
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .departure-bus-image {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        width: 44px;
+        height: 44px;
+    }
+
+    .departure-route {
+        grid-column: 2 / 4;
+    }
+
+    .departure-arrival {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .departure-seats {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: end;
+        align-self: center;
+    }
+
+    .departure-fare {
+        grid-column: 3;
+        grid-row: 3;
+        justify-self: end;
     }
 
     .hero {
@@ -175,7 +797,19 @@ body {
         width: 100%;
     }
 
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 180px;
+    }
+
     .nav-links, .nav-actions {
         gap: 12px;
+    }
+
+    .trip-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

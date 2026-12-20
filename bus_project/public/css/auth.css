@@ -37,6 +37,13 @@
     font-size: 1.1rem;
 }
 
+.auth-brand-logo {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
 .auth-brand-accent {
     color: #2563eb;
 }

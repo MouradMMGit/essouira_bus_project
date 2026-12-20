@@ -8,13 +8,32 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Reservation extends Model
 {
-    protected $fillable = ['voyage_id', 'reference', 'nombre_places', 'montant_total', 'statut'];
+    protected $fillable = [
+        'user_id',
+        'voyage_id',
+        'depart_arret_id',
+        'arrivee_arret_id',
+        'reference',
+        'nombre_places',
+        'montant_total',
+        'statut',
+    ];
 
     public const STATUTS = ['en_attente' => 'En attente', 'confirmee' => 'Confirmée', 'annulee' => 'Annulée'];
 
     public function voyage(): BelongsTo
     {
         return $this->belongsTo(Voyage::class);
+    }
+
+    public function departArret(): BelongsTo
+    {
+        return $this->belongsTo(VoyageArret::class, 'depart_arret_id');
+    }
+
+    public function arriveeArret(): BelongsTo
+    {
+        return $this->belongsTo(VoyageArret::class, 'arrivee_arret_id');
     }
 
     public function user(): BelongsTo

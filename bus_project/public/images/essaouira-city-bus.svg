@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title description">
+  <title id="title">Bus de ville à Essaouira</title>
+  <desc id="description">Illustration d'un bus bleu devant une porte de la médina et la côte.</desc>
+  <rect width="640" height="420" rx="28" fill="#eaf3ff"/>
+  <circle cx="505" cy="90" r="43" fill="#f7c873"/>
+  <path d="M0 282c83-38 159-30 230-2 76 30 134 25 218-10 73-31 132-30 192-6v156H0z" fill="#b9ddf3"/>
+  <path d="M0 325c111-25 209-19 308 8 111 30 224 18 332-8v95H0z" fill="#d7e9f4"/>
+  <path d="M61 262V153h25v-25h130v25h22v109z" fill="#f1c99b"/>
+  <path d="M93 262v-83h133v83z" fill="#f8dfbe"/>
+  <path d="M116 262v-55a45 45 0 0 1 90 0v55z" fill="#31567a"/>
+  <path d="M103 153h148v16H103z" fill="#d79c68"/>
+  <path d="M125 128h26v25h-26zm46 0h26v25h-26z" fill="#d79c68"/>
+  <path d="M274 252h277v-96c0-15-12-27-27-27H307c-18 0-33 15-33 33z" fill="#1768b5"/>
+  <path d="M300 146h84v76h-84zm98 0h96c7 0 13 6 13 13v63H398z" fill="#cbe9f5"/>
+  <path d="M284 239h267v34H284z" fill="#f3bf52"/>
+  <path d="M298 250h22v10h-22zm186 0h22v10h-22z" fill="#fff1bc"/>
+  <path d="M510 231h30v-61c0-10-8-18-18-18h-12z" fill="#eaf3ff"/>
+  <path d="M320 180h45" stroke="#fff" stroke-linecap="round" stroke-width="8"/>
+  <text x="322" y="207" fill="#15436c" font-family="Arial, sans-serif" font-size="13" font-weight="700">ESSAOUIRA</text>
+  <path d="M328 280h180" stroke="#15436c" stroke-linecap="round" stroke-width="4" opacity=".32"/>
+  <circle cx="345" cy="283" r="31" fill="#193c5d"/>
+  <circle cx="345" cy="283" r="15" fill="#dcecf4"/>
+  <circle cx="499" cy="283" r="31" fill="#193c5d"/>
+  <circle cx="499" cy="283" r="15" fill="#dcecf4"/>
+</svg>
