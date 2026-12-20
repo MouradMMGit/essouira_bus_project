@@ -6,9 +6,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 class Voyage extends Model
 {
+    public const STATUTS = ['programme' => 'Programmé', 'annule' => 'Annulé', 'termine' => 'Terminé'];
+
     protected $fillable = ['bus_id', 'trajet_id', 'date_depart', 'prix', 'statut'];
 
     protected function casts(): array
@@ -31,28 +34,64 @@ class Voyage extends Model
         return $this->hasMany(Reservation::class);
     }
 
+    public function arrets(): HasMany
+    {
+        return $this->hasMany(VoyageArret::class)->orderBy('position');
+    }
+
     /** Les réservations en attente occupent aussi des places. */
     public function reservationsActives(): HasMany
     {
         return $this->reservations()->whereIn('statut', ['en_attente', 'confirmee']);
     }
 
-    public function placesDisponibles(): int
+    public function placesDisponibles(?VoyageArret $departArret = null, ?VoyageArret $arriveeArret = null): int
     {
-        $occupees = array_key_exists('places_occupees', $this->getAttributes())
-            ? (int) $this->places_occupees
-            : $this->reservationsActives()->sum('nombre_places');
+        $arrets = $this->relationLoaded('arrets') ? $this->arrets : $this->arrets()->get();
+        $departArret ??= $arrets->first();
+        $arriveeArret ??= $arrets->last();
 
-        return max(0, $this->bus->capacite - $occupees);
+        if (
+            ! $departArret
+            || ! $arriveeArret
+            || $departArret->voyage_id !== $this->id
+            || $arriveeArret->voyage_id !== $this->id
+            || $departArret->position >= $arriveeArret->position
+        ) {
+            return 0;
+        }
+
+        $reservations = $this->reservationsActives()
+            ->with(['departArret', 'arriveeArret'])
+            ->get();
+        $placesOccupeesMaximum = 0;
+
+        for ($position = $departArret->position; $position < $arriveeArret->position; $position++) {
+            $placesOccupees = $reservations
+                ->filter(function (Reservation $reservation) use ($position): bool {
+                    return $reservation->departArret
+                        && $reservation->arriveeArret
+                        && $reservation->departArret->position <= $position
+                        && $reservation->arriveeArret->position > $position;
+                })
+                ->sum('nombre_places');
+
+            $placesOccupeesMaximum = max($placesOccupeesMaximum, (int) $placesOccupees);
+        }
+
+        return max(0, $this->bus->capacite - $placesOccupeesMaximum);
     }
 
-    /** Une seule requête de liste charge aussi le nombre de places occupées par départ. */
-    public static function prochains(): Builder
+    public static function pourDemain(): Builder
     {
+        $debut = Carbon::tomorrow('Africa/Casablanca')->startOfDay()->utc();
+        $fin = $debut->copy()->addDay();
+
         return static::with(['trajet', 'bus'])
-            ->withSum('reservationsActives as places_occupees', 'nombre_places')
+            ->with('arrets')
             ->where('statut', 'programme')
-            ->where('date_depart', '>', now())
+            ->where('date_depart', '>=', $debut)
+            ->where('date_depart', '<', $fin)
             ->orderBy('date_depart')->orderBy('id');
     }
 }
