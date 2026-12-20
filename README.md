@@ -90,7 +90,7 @@ both versions with<<<<<<<, =======, >>>>>>>.
 most of the time we keep both of them 
 delete marker lines and keep working and push
 2. the person who merges seconde fixes it
-3. to avoid this conflicts if you update a shared tell your team
+3. to avoid this conflicts if you update a shared file tell your team
 5. split routes into one file per area  route for auth one for payment and one for crud 
 6. routes/web.php only has require line nobody touches it, this is here is the code for example 
 ```php 
