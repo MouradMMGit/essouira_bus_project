@@ -221,6 +221,12 @@ body {
     color: #64748b;
 }
 
+.about p {
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
 /* Gestion des voyages */
 .bus-page {
     width: min(92%, 1040px);
@@ -546,7 +552,7 @@ body {
 
 .site-footer {
     margin-top: 48px;
-    background: #172554;
+    background: #2563eb;
     color: #dbeafe;
 }
 
@@ -583,7 +589,7 @@ body {
 .site-footer-description {
     max-width: 38ch;
     margin-top: 10px;
-    color: #cbd5e1;
+    color: #eff6ff;
     line-height: 1.6;
 }
 
@@ -608,7 +614,7 @@ body {
     grid-column: 1 / -1;
     padding-top: 18px;
     border-top: 1px solid rgba(219, 234, 254, 0.25);
-    color: #cbd5e1;
+    color: #eff6ff;
     font-size: 0.9rem;
 }
 

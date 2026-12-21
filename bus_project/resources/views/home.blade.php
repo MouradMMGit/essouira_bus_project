@@ -111,8 +111,9 @@
 <section class="about" id="about">
     <h2>Voyagez avec confiance</h2>
     <p>
-        EssaouiraBus vous accompagne pour rendre
-        vos déplacements en ville plus simples.
+        EssaouiraBus est une plateforme de démonstration dédiée aux déplacements urbains à Essaouira.
+        Retrouvez les horaires, les arrêts desservis et les départs du lendemain, puis réservez votre place en quelques étapes.
+        Le tarif affiché est de 5 DH par trajet. Les paiements présentés sur le site sont simulés et ne débitent aucun compte bancaire réel.
     </p>
 </section>
 

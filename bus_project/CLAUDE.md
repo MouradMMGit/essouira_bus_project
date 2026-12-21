@@ -145,6 +145,10 @@ php artisan migrate --seed
 php artisan serve
 
 ```
+Run the Laravel scheduler in a second terminal so tomorrow's demo bus schedule is generated daily:
+```bash
+php artisan schedule:work
+```
 * dont forget to configure your database on .env and connect it 
 ---- 
 ### 3.Git workflow

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Actions\Fortify\CreateNewUser;
 use App\Models\Reservation;
 use App\Models\TransitAccount;
 use App\Models\TransitEntry;
@@ -37,6 +38,28 @@ class PaymentTest extends TestCase
         $this->get('/home')->assertRedirect(route('home'));
         $this->get('/')->assertOk()->assertSee(route('payment.index'));
         $this->get('/payment')->assertOk()->assertSee('Mon espace transport');
+    }
+
+    public function test_unverified_users_can_access_payment_in_testing(): void
+    {
+        $this->actingAs(User::factory()->unverified()->create())
+            ->get('/payment')
+            ->assertOk()
+            ->assertSee('Mon espace transport');
+    }
+
+    public function test_local_signups_are_verified_for_payment_testing(): void
+    {
+        app()->detectEnvironment(fn (): string => 'local');
+
+        $user = app(CreateNewUser::class)->create([
+            'name' => 'Local Tester',
+            'email' => 'local-tester@example.test',
+            'password' => 'TestingPassword!',
+            'password_confirmation' => 'TestingPassword!',
+        ]);
+
+        $this->assertTrue($user->hasVerifiedEmail());
     }
 
     private function book(int $seats = 1): Reservation

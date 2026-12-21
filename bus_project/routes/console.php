@@ -5,10 +5,16 @@ use App\Models\User;
 use App\Services\TransitPayments;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+Schedule::command('db:seed --class=Database\\Seeders\\DemoTransportSeeder --no-interaction')
+    ->dailyAt('00:05')
+    ->timezone('Africa/Casablanca')
+    ->environments('local');
 
 Artisan::command('transit:renew', function (TransitPayments $payments) {
     TransitAccount::where('renew', true)->where('expires_at', '<=', now())

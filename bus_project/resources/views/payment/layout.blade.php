@@ -62,8 +62,8 @@
             @endif
         </section>
     </div>
-    <footer>Démonstration pédagogique · Aucun débit bancaire réel · Ne saisissez aucune donnée bancaire.</footer>
 </main>
+<footer class="payment-footer">Démonstration pédagogique · Aucun débit bancaire réel · Ne saisissez aucune donnée bancaire.</footer>
 <script>
 const data = document.querySelector('#data');
 let editing = false;

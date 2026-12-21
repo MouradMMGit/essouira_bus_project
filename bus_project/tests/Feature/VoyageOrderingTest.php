@@ -11,6 +11,7 @@ use App\Models\VoyageArret;
 use Database\Seeders\DemoTransportSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schedule;
 use Tests\TestCase;
 
 class VoyageOrderingTest extends TestCase
@@ -69,6 +70,18 @@ class VoyageOrderingTest extends TestCase
         $this->get(route('voyages.disponibles', ['lieu' => 'Essaouira']))
             ->assertOk()
             ->assertViewHas('voyages', fn ($voyages): bool => $voyages->count() === 10);
+    }
+
+    public function test_demo_bus_schedule_refreshes_daily_in_the_local_environment(): void
+    {
+        $event = collect(Schedule::events())->first(
+            fn ($event): bool => str_contains($event->getSummaryForDisplay(), DemoTransportSeeder::class),
+        );
+
+        $this->assertNotNull($event);
+        $this->assertSame('5 0 * * *', $event->expression);
+        $this->assertSame('Africa/Casablanca', $event->timezone);
+        $this->assertSame(['local'], $event->environments);
     }
 
     public function test_bus_detail_shows_every_departure_and_stop_for_the_day(): void
@@ -140,6 +153,7 @@ class VoyageOrderingTest extends TestCase
             ->assertSee('data-search-empty', false)
             ->assertSee('2 bus partent ensemble à 07:30')
             ->assertSee('Horaires, arrêts et réservations pour vos déplacements à Essaouira.')
+            ->assertSee('plateforme de démonstration dédiée aux déplacements urbains à Essaouira')
             ->assertSee('site-footer-links', false)
             ->assertViewHas('voyages', fn ($voyages): bool => $voyages->count() === 10);
 
