@@ -31,6 +31,7 @@
                 @else
                     @php($currentUser = \Illuminate\Support\Facades\Auth::user())
                     <span class="account-name">{{ $currentUser->name }}</span>
+                    <a href="{{ route('payment.index') }}" class="auth-link">Paiements</a>
                     @if ($currentUser->role === 'admin')
                         <a href="{{ route('voyages.index') }}" class="auth-link">Gestion des voyages</a>
                         <a href="{{ route('admin.buses.index') }}" class="auth-link">Gestion des bus</a>

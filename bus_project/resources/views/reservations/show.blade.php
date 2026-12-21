@@ -5,8 +5,12 @@
 @section('content')
 <section class="bus-page bus-page-small">
     <div class="bus-panel booking-confirmation">
-        <span class="hero-label">DEMANDE ENREGISTRÉE</span>
-        <h1>Votre réservation est en attente</h1>
+        <span class="hero-label">RÉSERVATION</span>
+        <h1>{{ match ($reservation->statut) {
+            'confirmee' => 'Votre réservation est confirmée',
+            'annulee' => 'Votre réservation est annulée',
+            default => 'Votre réservation est en attente',
+        } }}</h1>
         <p>Gardez cette référence pour retrouver votre demande :</p>
         <strong class="reservation-reference">{{ $reservation->reference }}</strong>
 
@@ -25,9 +29,31 @@
             <dd>{{ $reservation::STATUTS[$reservation->statut] ?? $reservation->statut }}</dd>
         </dl>
 
-        <p class="booking-note">Le paiement n'est pas encore intégré. Votre demande occupe ces places jusqu'à son annulation ou sa confirmation.</p>
+        @error('payment') <p class="auth-error" role="alert">{{ $message }}</p> @enderror
+        @error('method') <p class="auth-error" role="alert">{{ $message }}</p> @enderror
+        @if ($reservation->statut === 'confirmee' && $reservation->billet)
+            <h2>Billet · {{ $reservation->nombre_places }} place(s)</h2>
+            <strong class="reservation-reference">{{ $reservation->billet->code_unique }}</strong>
+            <p>Montant réglé en simulation · {{ number_format($reservation->paiement->montant, 2, ',', ' ') }} DH</p>
+            <p class="booking-note">Présentez ce billet à la montée. Le passage NFC séparé correspond à un autre trajet.</p>
+        @endif
         @error('reservation') <p class="auth-error" role="alert">{{ $message }}</p> @enderror
         @if ($reservation->statut === 'en_attente')
+            @if (auth()->user()->role === 'client')
+                <form method="POST" action="{{ route('payment.checkout', $reservation) }}">
+                    @csrf
+                    <fieldset class="booking-payment">
+                        <legend>Règlement simulé</legend>
+                        <label><input type="radio" name="method" value="bank" required> Banque virtuelle</label>
+                        <label><input type="radio" name="method" value="card"> Solde de la carte transport</label>
+                        @if ($reservation->nombre_places === 1)
+                            <label><input type="radio" name="method" value="student"> Forfait étudiant valide au départ · 0 DH</label>
+                        @endif
+                        <button type="submit" class="register-btn">Confirmer et régler</button>
+                    </fieldset>
+                </form>
+                <a href="{{ route('payment.index') }}">Voir mon solde ou recharger ma carte</a>
+            @endif
             <form method="POST" action="{{ route('reservations.cancel', $reservation) }}">
                 @csrf
                 @method('DELETE')
