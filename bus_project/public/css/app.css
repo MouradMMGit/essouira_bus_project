@@ -18,10 +18,10 @@ body {
 .navbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 16px;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
+    padding: 14px 8%;
     background: white;
     border-bottom: 1px solid #e5e7eb;
 }
@@ -57,24 +57,102 @@ body {
     gap: 28px;
 }
 
+.nav-links {
+    flex: 1;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.nav-actions {
+    justify-content: flex-end;
+    gap: 12px;
+}
+
 .account-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: #172554;
     font-weight: bold;
     overflow-wrap: anywhere;
 }
 
 .nav-links a, .login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
     color: #475569;
     text-decoration: none;
     font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.is-active,
+.login-link:hover,
+.login-link:focus-visible {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.navbar svg,
+.site-footer-links svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-actions form {
+    margin: 0;
+}
+
+.nav-actions .auth-link,
+.nav-actions .auth-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.nav-actions .auth-link {
+    padding: 8px 10px;
+    border-radius: 9px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    text-decoration: none;
+}
+
+.nav-actions .auth-link:hover,
+.nav-actions .auth-link:focus-visible {
+    background: #dbeafe;
 }
 
 .register-btn, .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     background: #2563eb;
     color: white;
     padding: 12px 22px;
     border-radius: 8px;
     text-decoration: none;
+}
+
+.register-btn:hover,
+.register-btn:focus-visible {
+    background: #1d4ed8;
 }
 
 /* HOMEPAGE */
@@ -107,7 +185,7 @@ body {
 }
 
 .hero-content p {
-    color: #64748b;
+    color: #111827;
     line-height: 1.8;
     margin-bottom: 30px;
 }
@@ -158,12 +236,12 @@ body {
 }
 
 .booking-card p {
-    color: #64748b;
+    color: #111827;
     margin-bottom: 22px;
 }
 
 .booking-note {
-    color: #64748b;
+    color: #111827;
     font-size: 0.9rem;
     line-height: 1.55;
 }
@@ -212,19 +290,54 @@ body {
     padding: 65px 8%;
 }
 
+.about {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+    width: min(92%, 1040px);
+    margin: 48px auto;
+    padding: clamp(24px, 5vw, 52px);
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    background: #f8fbff;
+    text-align: left;
+}
+
+.about-image {
+    display: grid;
+    min-height: 240px;
+    place-items: center;
+}
+
+.about-image img {
+    width: min(100%, 300px);
+    height: 250px;
+    object-fit: contain;
+}
+
+.about-content {
+    display: grid;
+    gap: 14px;
+}
+
 .about h2, .contact h2 {
     color: #172554;
     margin-bottom: 15px;
 }
 
 .about p, .contact p {
-    color: #64748b;
+    color: #111827;
 }
 
 .about p {
-    max-width: 760px;
-    margin: 0 auto;
+    max-width: 70ch;
     line-height: 1.8;
+}
+
+.about h2 {
+    color: #111827;
+    margin: 0;
 }
 
 /* Gestion des voyages */
@@ -596,10 +709,14 @@ body {
 .site-footer-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 18px;
 }
 
 .site-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     color: #dbeafe;
     text-decoration: none;
 }
@@ -823,8 +940,41 @@ body {
         height: 180px;
     }
 
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        min-height: 180px;
+    }
+
+    .about-image img {
+        height: 190px;
+    }
+
     .nav-links, .nav-actions {
         gap: 12px;
+    }
+
+    .navbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+
+    .nav-links {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+    }
+
+    .account-name {
+        display: none;
     }
 
     .trip-overview {

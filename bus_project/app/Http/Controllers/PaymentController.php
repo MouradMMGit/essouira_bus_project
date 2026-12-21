@@ -34,7 +34,7 @@ class PaymentController extends Controller
     {
         $user = $request->user();
         abort_unless($user->role === 'client' && $reservation->user_id === $user->id, 403);
-        $data = $request->validate(['method' => ['required', Rule::in(['bank', 'card', 'student'])]]);
+        $data = $request->validate(['method' => ['required', Rule::in(['bank', 'card'])]]);
         $this->payments->checkout($user, $reservation, $data['method']);
 
         return redirect()->route('reservations.show', $reservation);
@@ -44,7 +44,7 @@ class PaymentController extends Controller
     {
         abort_unless($request->user()->role === 'client', 403);
         $data = $request->validate([
-            'action' => ['required', Rule::in(['credit', 'pass', 'tap', 'cancel'])],
+            'action' => ['required', Rule::in(['credit', 'tap'])],
             'reference' => ['required', 'uuid'],
             'amount' => ['exclude_unless:action,credit', 'required', 'integer', 'between:1,500'],
         ]);
@@ -65,7 +65,6 @@ class PaymentController extends Controller
             'entries' => TransitEntry::with('account.user')->latest('id')->paginate(15),
             'income' => -TransitEntry::sum('bank_delta'),
             'rides' => TransitEntry::whereIn('kind', ['ride', 'included'])->count(),
-            'passes' => TransitAccount::where('expires_at', '>', now())->count(),
         ]);
     }
 

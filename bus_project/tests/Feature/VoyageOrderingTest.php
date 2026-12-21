@@ -139,28 +139,48 @@ class VoyageOrderingTest extends TestCase
         ]);
     }
 
-    public function test_home_page_lists_and_searches_local_bus_departures(): void
+    public function test_home_page_links_to_voyages_instead_of_listing_bus_departures(): void
     {
         $this->seed(DemoTransportSeeder::class);
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Départs de demain à Essaouira')
-            ->assertSee('DEMO-ESS-01')
+            ->assertSee('Explorer les voyages')
+            ->assertSee(route('voyages.disponibles'), false)
+            ->assertDontSee('Départs disponibles demain à Essaouira')
+            ->assertDontSee('class="departure-link"', false)
             ->assertSee('images/essaouira-city-bus.svg')
             ->assertSee('id="bus-search"', false)
-            ->assertSee('data-bus-card', false)
-            ->assertSee('data-search-empty', false)
-            ->assertSee('2 bus partent ensemble à 07:30')
+            ->assertDontSee('data-bus-card', false)
+            ->assertSee('aria-label="Navigation principale"', false)
+            ->assertSee('aria-current="page"', false)
+            ->assertSee('<svg aria-hidden="true" focusable="false"', false)
+            ->assertDontSee('Paiements')
             ->assertSee('Horaires, arrêts et réservations pour vos déplacements à Essaouira.')
-            ->assertSee('plateforme de démonstration dédiée aux déplacements urbains à Essaouira')
+            ->assertSee('plateforme de démonstration conçue pour rendre les informations')
+            ->assertSee('Le site sert actuellement de démonstration')
+            ->assertSee('about-image', false)
             ->assertSee('site-footer-links', false)
-            ->assertViewHas('voyages', fn ($voyages): bool => $voyages->count() === 10);
+            ->assertDontSee('Réserver', false);
 
         $this->get(route('home', ['lieu' => 'Agadir']))
             ->assertOk()
-            ->assertSee('value="Agadir"', false)
+            ->assertSee('value="Agadir"', false);
+
+        $this->get(route('voyages.disponibles'))
+            ->assertOk()
+            ->assertSee('Départs disponibles demain à Essaouira')
+            ->assertSee('DEMO-ESS-01')
             ->assertViewHas('voyages', fn ($voyages): bool => $voyages->count() === 10);
+    }
+
+    public function test_home_navigation_shows_payment_links_for_signed_in_users(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee('Paiements')
+            ->assertSee(route('payment.index'), false);
     }
 
     public function test_search_matches_stop_route_and_bus_number(): void

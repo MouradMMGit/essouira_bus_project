@@ -12,7 +12,7 @@ class TransitAccount extends Model
 
     protected function casts(): array
     {
-        return ['expires_at' => 'datetime', 'last_tap' => 'datetime', 'renew' => 'boolean'];
+        return ['last_tap' => 'datetime'];
     }
 
     public function user(): BelongsTo
@@ -23,10 +23,5 @@ class TransitAccount extends Model
     public function entries(): HasMany
     {
         return $this->hasMany(TransitEntry::class, 'account_id');
-    }
-
-    public function active(): bool
-    {
-        return $this->expires_at?->isFuture() ?? false;
     }
 }

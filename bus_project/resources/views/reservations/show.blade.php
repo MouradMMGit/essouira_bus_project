@@ -46,9 +46,6 @@
                         <legend>Règlement simulé</legend>
                         <label><input type="radio" name="method" value="bank" required> Banque virtuelle</label>
                         <label><input type="radio" name="method" value="card"> Solde de la carte transport</label>
-                        @if ($reservation->nombre_places === 1)
-                            <label><input type="radio" name="method" value="student"> Forfait étudiant valide au départ · 0 DH</label>
-                        @endif
                         <button type="submit" class="register-btn">Confirmer et régler</button>
                     </fieldset>
                 </form>

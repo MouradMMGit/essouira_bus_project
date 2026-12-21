@@ -10,11 +10,11 @@
         <h1>La ville d'Essaouira, simplement.</h1>
 
         <p>
-            Consultez les horaires des bus de ville, trouvez votre arrêt
-            et réservez votre trajet au tarif de 5 DH.
+            Consultez les horaires des bus de ville et trouvez facilement votre arrêt à Essaouira.
+            Le tarif indicatif est de 5 DH par trajet.
         </p>
 
-        <a href="#bus" class="hero-btn">Voir les bus de demain</a>
+        <a href="{{ route('voyages.disponibles') }}" class="hero-btn">Explorer les voyages</a>
     </div>
 
     <div class="hero-image">
@@ -35,86 +35,37 @@
                        value="{{ $lieu }}" placeholder="Ex. Médina, Centre-ville, DEMO-ESS-01" autocomplete="off">
             </div>
 
-            <p class="booking-note">Les horaires et réservations affichés concernent demain.</p>
+            <p class="booking-note">Les horaires affichés concernent les départs de demain.</p>
             <button type="submit">Rechercher</button>
         </form>
     </div>
 </section>
 
-<section class="bus-page home-bus-list" id="bus">
-    @php
-        $departureGroupCounts = $voyages->countBy(
-            fn ($voyage): string => $voyage->trajet_id.'|'.$voyage->date_depart->toISOString(),
-        );
-    @endphp
-    <div class="bus-heading">
-        <div>
-            <h2 class="section-title">Départs de demain à Essaouira</h2>
-            <p class="departure-summary">
-                {{ $lieu ? 'Résultats pour « '.$lieu.' »' : 'Départs locaux et arrêts desservis.' }}
-            </p>
-        </div>
-        <strong data-result-count>{{ $voyages->count() }} bus</strong>
-    </div>
-
-    @include('voyages._departure-list', ['lieu' => $lieu, 'departureGroupCounts' => $departureGroupCounts])
-</section>
-
-<script>
-    const busSearch = document.getElementById('bus-search');
-    const busCards = Array.from(document.querySelectorAll('[data-bus-card]'));
-    const emptySearchResults = document.querySelector('[data-search-empty]');
-    const busResultCount = document.querySelector('[data-result-count]');
-    const normalizeSearchText = (value) => value
-        .toLocaleLowerCase('fr')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
-
-    const filterBusCards = () => {
-        const searchTerm = normalizeSearchText(busSearch.value);
-        let visibleCount = 0;
-
-        busCards.forEach((card) => {
-            const matches = normalizeSearchText(card.dataset.search).includes(searchTerm);
-            card.hidden = !matches;
-
-            if (matches) {
-                visibleCount++;
-            }
-
-            const stopTimes = JSON.parse(card.dataset.stopTimes);
-            const nextStop = stopTimes.find((stop) => searchTerm !== ''
-                && normalizeSearchText(stop.lieu).includes(searchTerm)) || stopTimes[0];
-
-            if (nextStop) {
-                const arrivalTime = card.querySelector('[data-next-arrival-time]');
-                arrivalTime.textContent = nextStop.heure;
-                arrivalTime.closest('time').dateTime = nextStop.dateHeure;
-                card.querySelector('[data-next-arrival-stop]').textContent = nextStop.lieu;
-            }
-        });
-
-        if (emptySearchResults) {
-            emptySearchResults.hidden = visibleCount > 0;
-        }
-
-        if (busResultCount) {
-            busResultCount.textContent = `${visibleCount} bus`;
-        }
-    };
-
-    busSearch.addEventListener('input', filterBusCards);
-    filterBusCards();
-</script>
-
 <section class="about" id="about">
-    <h2>Voyagez avec confiance</h2>
-    <p>
-        EssaouiraBus est une plateforme de démonstration dédiée aux déplacements urbains à Essaouira.
-        Retrouvez les horaires, les arrêts desservis et les départs du lendemain, puis réservez votre place en quelques étapes.
-        Le tarif affiché est de 5 DH par trajet. Les paiements présentés sur le site sont simulés et ne débitent aucun compte bancaire réel.
-    </p>
+    <div class="about-image">
+        <img src="{{ asset('images/essaouira-city-bus.svg') }}" alt="Illustration d'un bus de ville à Essaouira">
+    </div>
+    <div class="about-content">
+        <span class="hero-label">À PROPOS D'ESSAOUIRABUS</span>
+        <h2>Une mobilité plus simple à Essaouira</h2>
+        <p>
+            EssaouiraBus est une plateforme de démonstration conçue pour rendre les informations sur les déplacements
+            urbains à Essaouira plus faciles à trouver. Elle rassemble les horaires du lendemain, les itinéraires,
+            les arrêts desservis et les renseignements utiles pour préparer un trajet.
+        </p>
+        <p>
+            Depuis la page Voyages, vous pouvez parcourir les départs disponibles, rechercher un arrêt ou un numéro de bus
+            et consulter les horaires détaillés de chaque ligne. Le tarif indicatif affiché est de 5 DH par trajet.
+        </p>
+        <p>
+            Notre objectif est de proposer une expérience claire et accessible aux habitants comme aux visiteurs,
+            tout en mettant en valeur les quartiers et les points de repère d'Essaouira.
+        </p>
+        <p>
+            Le site sert actuellement de démonstration : les horaires et les paiements présentés ne constituent pas
+            un service de transport en temps réel, et aucun compte bancaire réel n'est débité.
+        </p>
+    </div>
 </section>
 
 <section id="contact" class="contact">

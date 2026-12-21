@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\TransitAccount;
 use App\Models\User;
 use App\Services\TransitPayments;
 use Illuminate\Foundation\Inspiring;
@@ -16,25 +15,32 @@ Schedule::command('db:seed --class=Database\\Seeders\\DemoTransportSeeder --no-i
     ->timezone('Africa/Casablanca')
     ->environments('local');
 
-Artisan::command('transit:renew', function (TransitPayments $payments) {
-    TransitAccount::where('renew', true)->where('expires_at', '<=', now())
-        ->eachById(fn ($card) => $payments->renew($card));
-})->purpose('Renouveler les abonnements étudiants simulés')->everyMinute()->withoutOverlapping();
-
 Artisan::command('transit:demo', function (TransitPayments $payments) {
     if (! app()->environment('local')) {
         $this->error('Environnement local uniquement.');
 
         return 1;
     }
-    foreach (['admin' => 'Administration', 'student' => 'Salma Amrani', 'client' => 'Yassine Alami'] as $profile => $name) {
+    $passwords = [
+        'admin' => config('app.demo_admin_password'),
+        'client' => config('app.demo_client_password'),
+    ];
+    foreach ($passwords as $password) {
+        if (! is_string($password) || strlen($password) < 12) {
+            $this->error('Configurez DEMO_ADMIN_PASSWORD et DEMO_CLIENT_PASSWORD dans .env local (12 caractères minimum chacun).');
+
+            return 1;
+        }
+    }
+
+    foreach (['admin' => 'Administration', 'client' => 'Yassine Alami'] as $profile => $name) {
         $email = $profile.'@bus.test';
         if (User::whereEmail($email)->exists()) {
             $this->line($email.' existe déjà.');
 
             continue;
         }
-        $user = new User(['email' => $email, 'name' => $name, 'password' => 'DemoBus2026!']);
+        $user = new User(['email' => $email, 'name' => $name, 'password' => $passwords[$profile]]);
         $user->role = $profile === 'admin' ? 'admin' : 'client';
         $user->email_verified_at = now();
         $user->save();
@@ -43,4 +49,4 @@ Artisan::command('transit:demo', function (TransitPayments $payments) {
         }
         $this->info($email.' créé.');
     }
-})->purpose('Créer les trois profils locaux de présentation');
+})->purpose('Créer les profils locaux de présentation');

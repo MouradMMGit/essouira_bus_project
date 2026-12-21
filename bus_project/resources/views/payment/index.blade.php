@@ -2,16 +2,28 @@
 @section('title', 'Mon espace transport')
 @section('body')
 <div class="grid">
-    <section class="card">
-        <div class="row"><strong>ESSAOUIRA BUS</strong><span class="waves">)))</span></div>
+    <section class="card payment-card">
+        <div class="row">
+            <strong class="payment-card-brand">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h3"/></svg>
+                <span>CARTE DE TRANSPORT</span>
+            </strong>
+            <span class="nfc-badge">NFC</span>
+        </div>
         <p>Solde transport</p>
         <output>{{ $account->balance / 100 }} <em>DH</em></output>
-        <div class="row"><code>{{ trim(chunk_split($account->uid, 2, ' ')) }}</code><b>NFC</b></div>
+        <div class="payment-card-uid">
+            <span>UID DE LA CARTE</span>
+            <code>{{ trim(chunk_split($account->uid, 2, ' ')) }}</code>
+        </div>
     </section>
     <section>
-        <label>Banque virtuelle · Compte {{ str_pad($account->id, 4, '0', STR_PAD_LEFT) }}</label>
+        <div class="payment-section-title">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 21h18M5 18V9m4 9V9m6 9V9m4 9V9M3 6l9-4 9 4v2H3z"/></svg>
+            <label>Banque virtuelle · Compte {{ str_pad($account->id, 4, '0', STR_PAD_LEFT) }}</label>
+        </div>
         <output>{{ $account->bank / 100 }} <em>DH</em></output>
-        <form method="post" action="{{ route('payment.pay') }}">
+        <form id="wallet-top-up" method="post" action="{{ route('payment.pay') }}">
             @csrf
             <input type="hidden" name="reference" value="{{ Str::uuid() }}">
             <label for="amount">Montant à transférer sur la carte (DH)</label>
@@ -19,31 +31,28 @@
             <button name="action" value="credit">Recharger</button></div>
         </form>
     </section>
-    <section>
-        <label>Validateur NFC</label>
-        <h2>{{ $account->active() ? 'Trajet inclus' : config('transit.fare') / 100 .' DH par trajet' }}</h2>
-        <p>Présentez votre carte au lecteur ou simulez ici une montée dans le bus.</p>
+    <section class="nfc-section">
+        <div class="payment-section-title">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 8a5 5 0 0 1 0 8M5 5a9 9 0 0 1 0 14M11 11a1.5 1.5 0 0 1 0 2M14 8a5 5 0 0 1 0 8M17 5a9 9 0 0 1 0 14"/></svg>
+            <label>Validation de trajet · NFC</label>
+        </div>
+        <h2>{{ number_format(config('transit.fare') / 100, 0, ',', ' ') }} DH par trajet</h2>
+        <p>Une validation NFC débite {{ number_format(config('transit.fare') / 100, 0, ',', ' ') }} DH du solde transport. Ce tarif correspond à un trajet, pas à une recharge ni au total d’une réservation.</p>
+        <p class="nfc-note">Le bouton simule le lecteur. Un lecteur physique doit être configuré et associé à cette carte.</p>
+        @if ($account->balance < config('transit.fare'))
+            <p class="payment-warning">
+                Solde insuffisant. Il manque
+                {{ number_format((config('transit.fare') - $account->balance) / 100, 2, ',', ' ') }} DH.
+                <a href="#wallet-top-up">Recharger la carte</a>
+            </p>
+        @endif
         <form method="post" action="{{ route('payment.pay') }}">
             @csrf
             <input type="hidden" name="reference" value="{{ Str::uuid() }}">
-            <button name="action" value="tap">Simuler un passage NFC</button>
+            <button class="secondary" name="action" value="tap" @disabled($account->balance < config('transit.fare'))>
+                {{ $account->balance < config('transit.fare') ? 'Solde insuffisant' : 'Simuler une validation NFC' }}
+            </button>
         </form>
-    </section>
-    <section>
-        <label>Forfait étudiant · {{ $account->active() ? 'Actif' : 'Inactif' }}</label>
-        <h2>{{ config('transit.monthly') / 100 }} DH par mois</h2>
-        @if ($account->active())
-            <p>Trajets illimités. {{ $account->renew ? 'Prochain débit' : 'Fin du forfait' }} le {{ $account->expires_at->timezone('Africa/Casablanca')->format('d/m/Y à H:i') }}.</p>
-        @else
-            <p>Trajets illimités. Débit immédiat puis mensuel sur la banque virtuelle. Résiliable à tout moment.</p>
-        @endif
-        @if (! $account->active() || $account->renew)
-            <form method="post" action="{{ route('payment.pay') }}">
-                @csrf
-                <input type="hidden" name="reference" value="{{ Str::uuid() }}">
-                <button class="secondary" name="action" value="{{ $account->active() ? 'cancel' : 'pass' }}">{{ $account->active() ? 'Arrêter le renouvellement' : 'Souscrire et payer '.config('transit.monthly') / 100 .' DH' }}</button>
-            </form>
-        @endif
     </section>
 </div>
 <section class="history">

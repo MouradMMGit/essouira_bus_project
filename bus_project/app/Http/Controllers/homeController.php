@@ -18,9 +18,8 @@ class homeController extends Controller
             'lieu.max' => 'Le lieu recherché ne peut pas dépasser 255 caractères.',
         ]);
         $lieu = trim($filtres['lieu'] ?? '');
-        $voyages = $this->voyagesLocaux('')->get()->unique('bus_id')->take(10)->values();
 
-        return view('home', compact('lieu', 'voyages'));
+        return view('home', compact('lieu'));
     }
 
     public function voyagesDisponibles(Request $request): View

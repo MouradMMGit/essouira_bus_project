@@ -15,6 +15,9 @@ return [
 
     'name' => 'EssaouiraBus',
 
+    'demo_admin_password' => env('DEMO_ADMIN_PASSWORD'),
+    'demo_client_password' => env('DEMO_CLIENT_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

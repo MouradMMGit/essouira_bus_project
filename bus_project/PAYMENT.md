@@ -1,6 +1,6 @@
 # EssaouiraBus · Paiement de démonstration
 
-Les comptes, débits et reçus sont fictifs. Aucune carte bancaire ni API bancaire. Le menu Paiements donne accès au portefeuille, aux réservations et au forfait étudiant. Pour un administrateur, ce lien ouvre directement les recettes.
+Les comptes, débits et reçus sont fictifs. Aucune carte bancaire ni API bancaire. Le menu Paiements donne accès au portefeuille, aux réservations et au validateur NFC. Pour un administrateur, ce lien ouvre directement les recettes.
 
 ## Démarrage local
 
@@ -15,20 +15,22 @@ php artisan transit:demo
 php artisan serve
 ```
 
-Dans un autre terminal, lancer `php artisan schedule:work` pour exécuter les renouvellements toutes les minutes. En cas d'arrêt, un passage NFC déclenche aussi la vérification du forfait arrivé à échéance. La commande `php artisan transit:renew` traite uniquement les comptes arrivés à échéance.
+Avant `transit:demo`, définissez des mots de passe différents d'au moins 12 caractères pour `DEMO_ADMIN_PASSWORD` et `DEMO_CLIENT_PASSWORD` dans votre fichier `.env` local. Ne partagez pas ces valeurs et ne les ajoutez pas au dépôt.
+
+Dans un autre terminal, lancer `php artisan schedule:work` pour régénérer chaque jour le planning des bus de démonstration.
 
 ## Présentation en classe
 
-1. Ouvrir /payment dans deux navigateurs ou profils distincts. Utiliser admin@bus.test dans le premier et student@bus.test dans le second. Mot de passe local commun `DemoBus2026!`. Les comptes créés par transit:demo sont déjà vérifiés. Les autres doivent confirmer leur adresse via le mail de vérification (storage/logs/laravel.log avec MAIL_MAILER=log).
-2. Souscrire au forfait étudiant. La banque passe de 500 à 400 DH, les recettes augmentent de 100 DH. Simuler un passage inclus. La carte ne change pas. Le forfait est ouvert sur déclaration pour la démo. Son arrêt conserve les trajets inclus jusqu'à expiration.
-3. Se déconnecter du compte étudiant et ouvrir client@bus.test. Recharger 50 DH, puis simuler une montée. La banque affiche 450 DH et la carte 45 DH. L'administration voit 150 DH encaissés au total sur une base initialement vide. La consommation de 5 DH n'est pas un second encaissement.
-4. Une nouvelle lecture de la même carte dans les dix secondes est refusée. Les renouvellements sans provision sont désactivés et journalisés. Après expiration, le tarif normal est appliqué si la carte est suffisamment chargée.
+1. Ouvrir /payment dans deux navigateurs ou profils distincts. Utiliser admin@bus.test dans le premier et client@bus.test dans le second, avec le mot de passe distinct défini pour chacun dans le fichier `.env` local. Les comptes créés par transit:demo sont déjà vérifiés.
+2. Sur le compte client, transférer 50 DH de la banque virtuelle vers la carte transport. Le solde bancaire passe de 500 à 450 DH, celui de la carte de 0 à 50 DH.
+3. Le tarif de 5 DH est le prix d'une validation NFC, prélevé sur le solde de la carte transport. Une simulation fait donc passer le solde carte de 50 à 45 DH; ce n'est ni le montant de la recharge ni le prix total d'une réservation.
+4. Une nouvelle lecture de la même carte dans les dix secondes est refusée. L'administration voit les recharges et réservations réglées par banque; un trajet NFC est un débit du solde carte, pas un second encaissement bancaire.
 
 Les montants de config/transit.php sont en centimes. Un compte transport est créé à la première visite. Le montant initial concerne uniquement les nouveaux comptes. Les formulaires et le lecteur envoient une référence UUID par opération. Tests avec `php artisan test --filter=PaymentTest`.
 
 ## Démontrer une réservation
 
-Depuis Voyages disponibles, choisir un départ de demain, deux arrêts et le nombre de places. Après la réservation, choisir la banque virtuelle, le solde de la carte ou le forfait étudiant pour une seule place. Le forfait doit rester valide à l’heure du départ. Le prix est celui enregistré dans la réservation.
+Depuis Voyages disponibles, choisir un départ de demain, deux arrêts et le nombre de places. Après la réservation, choisir la banque virtuelle ou le solde de la carte transport. Le prix est celui enregistré dans la réservation.
 
 La confirmation crée le paiement et le billet de groupe. Le billet est visible depuis les dix dernières réservations dans Paiements. Pour ce trajet, présenter le billet et éviter le bouton de simulation NFC qui facture un trajet indépendant. Une réservation en attente peut être annulée. Un règlement par carte ne gonfle pas les recettes, car la recharge a déjà été comptabilisée.
 
