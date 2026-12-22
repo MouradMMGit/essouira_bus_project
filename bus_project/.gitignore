@@ -4,6 +4,7 @@
 .env.backup
 .env.production
 /explination.md
+/orderling\ logqie.md
 .phpactor.json
 .phpunit.result.cache
 /.codex

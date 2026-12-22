@@ -13,6 +13,16 @@ body {
     color: #1e293b;
 }
 
+body.site-layout {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.site-main {
+    flex: 1 0 auto;
+}
+
 /* NAVIGATION */
 
 .navbar {
@@ -191,25 +201,55 @@ body {
 }
 
 .hero-image {
-    display: grid;
-    flex: 0 1 380px;
-    justify-items: center;
-    gap: 18px;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: #172554;
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-align: center;
+    position: relative;
+    flex: 0 1 490px;
+    min-height: 350px;
 }
 
-.hero-image img {
-    width: min(100%, 280px);
-    height: 230px;
-    object-fit: contain;
-    border-radius: 18px;
+.hero-photo-main,
+.hero-photo-secondary {
+    position: absolute;
+    overflow: hidden;
+    border: 5px solid #fff;
+    background: #dbeafe;
+    box-shadow: 0 18px 45px rgba(23, 37, 84, 0.18);
+}
+
+.hero-photo-main {
+    inset: 12px 0 36px 48px;
+    border-radius: 24px;
+}
+
+.hero-photo-secondary {
+    bottom: 0;
+    left: 0;
+    width: 44%;
+    height: 58%;
+    border-radius: 20px;
+}
+
+.hero-photo-main img,
+.hero-photo-secondary img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-image-caption {
+    position: absolute;
+    right: 16px;
+    bottom: 8px;
+    max-width: 58%;
+    padding: 10px 15px;
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 22px rgba(23, 37, 84, 0.12);
+    color: #172554;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
 }
 
 .home-search {
@@ -285,7 +325,7 @@ body {
 
 /* OTHER SECTIONS */
 
-.about, .contact {
+.about {
     text-align: center;
     padding: 65px 8%;
 }
@@ -311,9 +351,12 @@ body {
 }
 
 .about-image img {
-    width: min(100%, 300px);
-    height: 250px;
-    object-fit: contain;
+    width: min(100%, 380px);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(23, 37, 84, 0.12);
+    object-fit: cover;
 }
 
 .about-content {
@@ -321,12 +364,12 @@ body {
     gap: 14px;
 }
 
-.about h2, .contact h2 {
+.about h2 {
     color: #172554;
     margin-bottom: 15px;
 }
 
-.about p, .contact p {
+.about p {
     color: #111827;
 }
 
@@ -664,8 +707,8 @@ body {
 }
 
 .site-footer {
-    margin-top: 48px;
-    background: #2563eb;
+    margin-top: auto;
+    background: #172554;
     color: #dbeafe;
 }
 
@@ -696,7 +739,7 @@ body {
 }
 
 .site-footer-brand > span > span {
-    color: #93c5fd;
+    color: #2563eb;
 }
 
 .site-footer-description {
@@ -934,10 +977,8 @@ body {
 
     .hero-image {
         width: 100%;
-    }
-
-    .hero-image img {
-        height: 180px;
+        min-height: 290px;
+        flex: none;
     }
 
     .about {
@@ -946,10 +987,6 @@ body {
 
     .about-image {
         min-height: 180px;
-    }
-
-    .about-image img {
-        height: 190px;
     }
 
     .nav-links, .nav-actions {

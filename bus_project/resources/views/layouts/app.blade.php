@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
-<body>
+<body class="site-layout">
     <header>
         <nav class="navbar" aria-label="Navigation principale">
             <a href="/" class="logo">
@@ -39,10 +39,6 @@
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
                     <span>À propos</span>
                 </a>
-                <a href="{{ route('home') }}#contact">
-                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
-                    <span>Contact</span>
-                </a>
             </div>
 
             <div class="nav-actions">
@@ -62,13 +58,9 @@
                         <span>{{ $currentUser->name }}</span>
                     </span>
                     @if ($currentUser->role === 'admin')
-                        <a href="{{ route('voyages.index') }}" class="auth-link">
-                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 0 1-2-2V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2M7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM3 11h18"/></svg>
-                            <span>Gestion des voyages</span>
-                        </a>
-                        <a href="{{ route('admin.buses.index') }}" class="auth-link">
-                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 18h16a2 2 0 0 0 2-2V7a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v9a2 2 0 0 0 2 2ZM7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM2 11h20"/></svg>
-                            <span>Gestion des bus</span>
+                        <a href="{{ route('admin.dashboard') }}" class="auth-link">
+                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>
+                            <span>Administration</span>
                         </a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
@@ -83,7 +75,7 @@
         </nav>
     </header>
 
-    <main>
+    <main class="site-main">
         @yield('content')
     </main>
 
@@ -116,10 +108,6 @@
                 <a href="{{ route('home') }}#about">
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
                     <span>À propos</span>
-                </a>
-                <a href="{{ route('home') }}#contact">
-                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
-                    <span>Contact</span>
                 </a>
             </nav>
             <p class="site-footer-copy">&copy; {{ date('Y') }} EssaouiraBus</p>

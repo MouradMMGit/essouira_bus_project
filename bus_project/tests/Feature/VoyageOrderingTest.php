@@ -149,7 +149,9 @@ class VoyageOrderingTest extends TestCase
             ->assertSee(route('voyages.disponibles'), false)
             ->assertDontSee('Départs disponibles demain à Essaouira')
             ->assertDontSee('class="departure-link"', false)
-            ->assertSee('images/essaouira-city-bus.svg')
+            ->assertSee('images/hero-essaouira-coastal-bus.jpeg')
+            ->assertSee('images/hero-transit-traveler.jpg')
+            ->assertSee('images/about-community.jpg')
             ->assertSee('id="bus-search"', false)
             ->assertDontSee('data-bus-card', false)
             ->assertSee('aria-label="Navigation principale"', false)
@@ -161,6 +163,10 @@ class VoyageOrderingTest extends TestCase
             ->assertSee('Le site sert actuellement de démonstration')
             ->assertSee('about-image', false)
             ->assertSee('site-footer-links', false)
+            ->assertSee('class="site-layout"', false)
+            ->assertSee('class="site-main"', false)
+            ->assertDontSee('#contact')
+            ->assertDontSee('>Contact</span>', false)
             ->assertDontSee('Réserver', false);
 
         $this->get(route('home', ['lieu' => 'Agadir']))

@@ -17,9 +17,14 @@
         <a href="{{ route('voyages.disponibles') }}" class="hero-btn">Explorer les voyages</a>
     </div>
 
-    <div class="hero-image">
-        <img src="{{ asset('images/essaouira-city-bus.svg') }}" alt="Illustration d'un bus de ville à Essaouira">
-        <p>Votre bus pour Essaouira</p>
+    <div class="hero-image" role="group" aria-label="Images de transport et d'Essaouira">
+        <div class="hero-photo-main">
+            <img src="{{ asset('images/hero-essaouira-coastal-bus.jpeg') }}" alt="Autocar bleu sur une route côtière près d'Essaouira">
+        </div>
+        <div class="hero-photo-secondary">
+            <img src="{{ asset('images/hero-transit-traveler.jpg') }}" alt="Voyageur debout à bord d'un transport collectif">
+        </div>
+        <p class="hero-image-caption">En route vers Essaouira</p>
     </div>
 </section>
 
@@ -43,7 +48,7 @@
 
 <section class="about" id="about">
     <div class="about-image">
-        <img src="{{ asset('images/essaouira-city-bus.svg') }}" alt="Illustration d'un bus de ville à Essaouira">
+        <img src="{{ asset('images/about-community.jpg') }}" alt="Illustration d'une équipe qui collabore autour d'un ordinateur">
     </div>
     <div class="about-content">
         <span class="hero-label">À PROPOS D'ESSAOUIRABUS</span>
@@ -68,8 +73,4 @@
     </div>
 </section>
 
-<section id="contact" class="contact">
-    <h2>Besoin d'aide ?</h2>
-    <p>Nous sommes là pour vous accompagner.</p>
-</section>
 @endsection

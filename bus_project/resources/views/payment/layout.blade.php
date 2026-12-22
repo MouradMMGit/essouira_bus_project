@@ -54,7 +54,7 @@
     @endif
     @if ($receipt = session('receipt'))
         <aside role="status">
-            <b>{{ $receipt::LABELS[$receipt->kind] }}</b>
+            <b>{{ \App\Models\TransitEntry::LABELS[$receipt->kind] }}</b>
             @if ($receipt->bank_delta) · Banque {{ $receipt->bank_delta / 100 }} DH @endif
             · Solde transport {{ $receipt->card_after / 100 }} DH
             <div>Réf. {{ $receipt->reference }}</div>
@@ -72,7 +72,7 @@
                 @forelse ($entries as $entry)
                     <tr>
                         <td>{{ $entry->created_at->timezone('Africa/Casablanca')->format('d/m/Y H:i:s') }}</td>
-                        <td><b>{{ $entry::LABELS[$entry->kind] }}</b><div title="{{ $entry->reference }}">#{{ strtoupper(substr($entry->reference, 0, 8)) }}</div></td>
+                        <td><b>{{ \App\Models\TransitEntry::LABELS[$entry->kind] }}</b><div title="{{ $entry->reference }}">#{{ strtoupper(substr($entry->reference, 0, 8)) }}</div></td>
                         @isset($accounts)
                             <td>{{ $entry->account->user->name }}</td>
                             <td class="green">{{ $entry->bank_delta ? '+'.(-$entry->bank_delta / 100).' DH' : '—' }}</td>
@@ -108,7 +108,6 @@
                 <a href="{{ route('voyages.disponibles') }}">Voyages</a>
                 <a href="{{ route('payment.index') }}">Paiements</a>
                 <a href="{{ route('home') }}#about">À propos</a>
-                <a href="{{ route('home') }}#contact">Contact</a>
             </nav>
             <p class="payment-footer-copy">Démo uniquement · Aucun débit bancaire réel · &copy; {{ date('Y') }} EssaouiraBus</p>
         </div>
