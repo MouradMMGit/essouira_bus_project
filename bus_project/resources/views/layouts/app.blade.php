@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
-<body class="site-layout">
+<body class="site-layout" @isset($nextRefreshAt) data-next-refresh-at="{{ $nextRefreshAt }}" @endisset>
     <header>
         <nav class="navbar" aria-label="Navigation principale">
             <a href="/" class="logo">
@@ -113,5 +113,34 @@
             <p class="site-footer-copy">&copy; {{ date('Y') }} EssaouiraBus</p>
         </div>
     </footer>
+    @isset($nextRefreshAt)
+        <script>
+            (() => {
+                const page = document.querySelector('[data-next-refresh-at]');
+                if (!page) return;
+
+                const refreshAt = Number(page.dataset.nextRefreshAt);
+                let timeoutId;
+                const refreshWhenDateChanges = () => {
+                    if (Date.now() >= refreshAt) {
+                        window.location.reload();
+
+                        return;
+                    }
+
+                    window.clearTimeout(timeoutId);
+                    timeoutId = window.setTimeout(
+                        refreshWhenDateChanges,
+                        Math.min(refreshAt - Date.now(), 60000),
+                    );
+                };
+
+                refreshWhenDateChanges();
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden) refreshWhenDateChanges();
+                });
+            })();
+        </script>
+    @endisset
 </body>
 </html>

@@ -262,6 +262,11 @@ body.site-layout {
     margin: 0 auto;
 }
 
+.home-voyages-title {
+    color: #172554;
+    font-size: clamp(1.45rem, 3.5vw, 1.9rem);
+}
+
 .booking-card {
     background: white;
     padding: 30px;

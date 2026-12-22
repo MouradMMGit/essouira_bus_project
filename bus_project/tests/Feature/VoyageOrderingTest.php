@@ -84,6 +84,37 @@ class VoyageOrderingTest extends TestCase
         $this->assertSame(['local'], $event->environments);
     }
 
+    public function test_departure_list_rolls_over_at_midnight_in_essaouira_time(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-03-01 23:59:00', 'Africa/Casablanca'));
+        $todayTrip = $this->createVoyage(suffix: 'BEFORE-MIDNIGHT');
+        $tomorrowTrip = $this->createVoyage(suffix: 'AFTER-MIDNIGHT', daysFromTomorrow: 1);
+        $nextRefreshAt = Carbon::tomorrow('Africa/Casablanca')
+            ->startOfDay()
+            ->addMinutes(6)
+            ->utc()
+            ->getTimestampMs();
+
+        $this->get(route('voyages.disponibles'))
+            ->assertOk()
+            ->assertSee('Bus TEST-BEFORE-MIDNIGHT')
+            ->assertDontSee('Bus TEST-AFTER-MIDNIGHT')
+            ->assertSee('data-next-refresh-at="'.$nextRefreshAt.'"', false)
+            ->assertSee('visibilitychange', false);
+
+        Carbon::setTestNow(Carbon::parse('2026-03-02 00:01:00', 'Africa/Casablanca'));
+
+        $this->get(route('voyages.disponibles'))
+            ->assertOk()
+            ->assertDontSee('Bus TEST-BEFORE-MIDNIGHT')
+            ->assertSee('Bus TEST-AFTER-MIDNIGHT')
+            ->assertViewHas('nextRefreshAt', Carbon::tomorrow('Africa/Casablanca')
+                ->startOfDay()
+                ->addMinutes(6)
+                ->utc()
+                ->getTimestampMs());
+    }
+
     public function test_bus_detail_shows_every_departure_and_stop_for_the_day(): void
     {
         $this->seed(DemoTransportSeeder::class);
@@ -139,21 +170,27 @@ class VoyageOrderingTest extends TestCase
         ]);
     }
 
-    public function test_home_page_links_to_voyages_instead_of_listing_bus_departures(): void
+    public function test_home_page_displays_available_departures_and_links_to_voyages_page(): void
     {
         $this->seed(DemoTransportSeeder::class);
 
         $this->get(route('home'))
             ->assertOk()
+            ->assertViewHas('nextRefreshAt', Carbon::tomorrow('Africa/Casablanca')
+                ->startOfDay()
+                ->addMinutes(6)
+                ->utc()
+                ->getTimestampMs())
+            ->assertViewHas('voyages', fn ($voyages): bool => $voyages->count() === 10)
             ->assertSee('Explorer les voyages')
             ->assertSee(route('voyages.disponibles'), false)
-            ->assertDontSee('Départs disponibles demain à Essaouira')
-            ->assertDontSee('class="departure-link"', false)
+            ->assertSee('Départs disponibles demain à Essaouira')
+            ->assertSee('class="departure-link"', false)
             ->assertSee('images/hero-essaouira-coastal-bus.jpeg')
             ->assertSee('images/hero-transit-traveler.jpg')
             ->assertSee('images/about-community.jpg')
             ->assertSee('id="bus-search"', false)
-            ->assertDontSee('data-bus-card', false)
+            ->assertSee('data-bus-card', false)
             ->assertSee('aria-label="Navigation principale"', false)
             ->assertSee('aria-current="page"', false)
             ->assertSee('<svg aria-hidden="true" focusable="false"', false)
@@ -165,13 +202,16 @@ class VoyageOrderingTest extends TestCase
             ->assertSee('site-footer-links', false)
             ->assertSee('class="site-layout"', false)
             ->assertSee('class="site-main"', false)
+            ->assertSee('data-next-refresh-at="', false)
+            ->assertSee('refreshWhenDateChanges', false)
             ->assertDontSee('#contact')
             ->assertDontSee('>Contact</span>', false)
             ->assertDontSee('Réserver', false);
 
         $this->get(route('home', ['lieu' => 'Agadir']))
             ->assertOk()
-            ->assertSee('value="Agadir"', false);
+            ->assertSee('value="Agadir"', false)
+            ->assertDontSee('data-bus-card', false);
 
         $this->get(route('voyages.disponibles'))
             ->assertOk()

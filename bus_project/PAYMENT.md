@@ -17,7 +17,7 @@ php artisan serve
 
 Avant `transit:demo`, définissez des mots de passe différents d'au moins 12 caractères pour `DEMO_ADMIN_PASSWORD` et `DEMO_CLIENT_PASSWORD` dans votre fichier `.env` local. Ne partagez pas ces valeurs et ne les ajoutez pas au dépôt.
 
-Dans un autre terminal, lancer `php artisan schedule:work` pour régénérer chaque jour le planning des bus de démonstration.
+Dans un autre terminal, lancer `php artisan schedule:work` pour régénérer le planning de démonstration chaque jour à 00 h 05 (heure marocaine). La page Voyages se recharge automatiquement à 00 h 06 pour afficher le nouveau planning. Garder ce processus actif : `php artisan serve` seul n'exécute pas les tâches planifiées.
 
 ## Présentation en classe
 

@@ -33,7 +33,7 @@
         <h2>Rechercher un bus</h2>
         <p>Recherchez un arrêt, un trajet ou un numéro de bus.</p>
 
-        <form action="{{ route('voyages.disponibles') }}" method="GET">
+        <form action="{{ route('home') }}" method="GET">
             <div class="form-group">
                 <label for="bus-search">Arrêt, trajet ou numéro du bus</label>
                 <input type="search" name="lieu" id="bus-search" maxlength="255"
@@ -43,6 +43,28 @@
             <p class="booking-note">Les horaires affichés concernent les départs de demain.</p>
             <button type="submit">Rechercher</button>
         </form>
+    </div>
+</section>
+
+<section class="bus-page home-voyages" id="voyages">
+    <div class="bus-heading">
+        <div>
+            <h2 class="home-voyages-title">Départs disponibles demain à Essaouira</h2>
+            <p class="departure-summary">
+                @if ($filtres['lieu'])
+                    Bus desservant « {{ $filtres['lieu'] }} » dans Essaouira
+                @else
+                    Choisissez un bus pour consulter ses arrêts et horaires.
+                @endif
+            </p>
+        </div>
+        <a class="auth-link" href="{{ route('voyages.disponibles') }}">Voir tous les départs</a>
+    </div>
+
+    @include('voyages._departure-list', ['lieu' => $filtres['lieu']])
+
+    <div class="bus-pagination">
+        {{ $voyages->links() }}
     </div>
 </section>
 

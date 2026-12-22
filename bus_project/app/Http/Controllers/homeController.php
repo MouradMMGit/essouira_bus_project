@@ -6,6 +6,7 @@ use App\Models\Voyage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class homeController extends Controller
@@ -18,8 +19,12 @@ class homeController extends Controller
             'lieu.max' => 'Le lieu recherché ne peut pas dépasser 255 caractères.',
         ]);
         $lieu = trim($filtres['lieu'] ?? '');
+        $voyages = $this->paginateDistinctBusVoyages($this->voyagesLocaux($lieu))
+            ->withQueryString();
+        $filtres['lieu'] = $lieu;
+        $nextRefreshAt = $this->nextDailyRefreshAt();
 
-        return view('home', compact('lieu'));
+        return view('home', compact('lieu', 'voyages', 'filtres', 'nextRefreshAt'));
     }
 
     public function voyagesDisponibles(Request $request): View
@@ -35,7 +40,20 @@ class homeController extends Controller
             ->withQueryString();
         $filtres['lieu'] = $lieu;
 
-        return view('voyages.disponibles', compact('voyages', 'filtres'));
+        return view('voyages.disponibles', [
+            'voyages' => $voyages,
+            'filtres' => $filtres,
+            'nextRefreshAt' => $this->nextDailyRefreshAt(),
+        ]);
+    }
+
+    private function nextDailyRefreshAt(): int
+    {
+        return Carbon::tomorrow('Africa/Casablanca')
+            ->startOfDay()
+            ->addMinutes(6)
+            ->utc()
+            ->getTimestampMs();
     }
 
     private function paginateDistinctBusVoyages(Builder $query): LengthAwarePaginator
